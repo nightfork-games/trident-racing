@@ -1,0 +1,23 @@
+// corners: [x, z, radius, height]. the start line sits on the stretch between the last corner and the first
+export const COURSES=[
+{id:'midori',name:['緑ヶ丘サーキット','Midorigaoka Circuit'],sub:['グランプリ','Grand Prix'],kind:'land',sky:'day',base:'grass',alt:'dirt',rock:'rock',road:'asphalt',verge:'grass',run:'gravel',w:7,V:9,bank:.6,hill:[14,3],trees:['broad','cedar','pine'],dens:1,stands:5,terr:'hills',laps:3,
+ c:[[0,620,85],[330,720,120],[370,380,45],[620,320,85],[640,690,70],[990,760,120],[1010,60,210],[720,-70,48],[690,-350,55],[330,-300,60],[300,-600,75],[0,-640,70]]},
+{id:'bowl',name:['サンダーボウル','Thunder Bowl'],sub:['超高速オーバル','Superspeedway'],kind:'land',sky:'dusk',base:'grass',alt:'dirt',rock:'rock',road:'asphalt',verge:'grass',run:'grass',w:9.5,V:3,Vin:22,bank:0,oval:.42,hill:[0,1],trees:['broad'],dens:.35,stands:14,terr:'flat',fence:1,lights:1,laps:5,
+ c:[[0,330,235],[-560,330,235],[-560,-470,235],[0,-470,235],[38,-70,900]]},
+{id:'neon',name:['ネオン湾岸','Neon Harbor'],sub:['夜の市街地','Street race at night'],kind:'land',sky:'night',base:'concrete',alt:'concrete',rock:'concrete',road:'asphalt',verge:'concrete',run:'concrete',w:6.5,V:1.2,bank:0,hill:[3,2],trees:[],dens:0,stands:4,terr:'flat',city:1,fence:1,wet:1,lights:1,laps:3,
+ c:[[0,460,26],[300,460,20],[300,190,22],[560,190,24],[560,560,30],[940,560,42],[940,-40,30],[700,-40,18],[700,-300,24],[980,-420,36],[900,-660,50],[330,-620,60],[250,-470,28],[0,-430,26]]},
+{id:'mesa',name:['レッドメサ','Red Mesa'],sub:['砂漠の峡谷','Desert canyon'],kind:'land',sky:'desert',base:'sand',alt:'dirt',rock:'rock',rockT:[1.25,.72,.50],baseT:[1.08,.86,.66],road:'asphalt',verge:'sand',run:'sand',w:7,V:8,bank:.7,hill:[30,5],trees:['cactus'],dens:.35,stands:2,terr:'mesa',laps:2,
+ c:[[0,520,130],[360,900,170],[820,820,110],[760,420,75],[1080,220,120],[1350,520,140],[1700,300,150],[1560,-260,190],[1120,-180,60],[1000,-560,130],[520,-420,85],[420,-820,140],[0,-760,110]]},
+{id:'yuki',name:['雪神峠','Yukigami Pass'],sub:['雪のラリー','Snow rally'],kind:'land',sky:'snow',base:'snow',alt:'snow',rock:'rock',rockT:[.8,.85,.95],road:'snow',slip:1,verge:'snow',run:'snow',w:5.6,V:4.5,bank:.4,hill:[46,7],trees:['spruce'],dens:1.25,stands:1,terr:'alps',laps:2,
+ c:[[0,430,60],[250,560,34],[180,820,46],[470,960,60],[560,620,30],[760,560,34],[720,880,44],[1040,900,70],[1120,430,90],[820,240,32],[1060,20,40],[860,-240,50],[560,-60,28],[430,-380,60],[150,-250,40],[0,-380,40]]},
+{id:'sakura',name:['桜海岸','Sakura Coast'],sub:['海ぞいの高速コース','Fast seaside road'],kind:'land',sky:'noon',base:'grass',alt:'sand',rock:'rock',road:'asphalt',verge:'grass',run:'gravel',w:7,V:7,bank:.7,hill:[9,9],trees:['sakura','sakura','pine'],dens:.9,stands:3,terr:'coast',sea:0,laps:2,
+ c:[[0,560,110],[-260,900,130],[-700,820,120],[-640,420,60],[-980,250,95],[-1200,620,130],[-1580,420,150],[-1500,-160,170],[-1050,-120,62],[-960,-520,120],[-420,-560,150],[-330,-230,45],[0,-420,90]]},
+{id:'coral',name:['コーラルラグーン','Coral Lagoon'],sub:['南の島','Tropical islands'],kind:'sea',sky:'noon',base:'sand',alt:'grass',rock:'rock',w:26,V:14,bank:0,hill:[0,1],trees:['palm'],dens:1.1,stands:3,terr:'isles',sea:0,wave:.35,laps:3,shallow:'#2fc9c0',deep:'#0b5f8e',
+ c:[[0,620,170],[420,900,180],[900,760,150],[820,300,110],[1200,60,170],[1080,-460,190],[560,-340,110],[320,-760,170],[0,-640,140]]},
+{id:'fjord',name:['嵐のフィヨルド','Storm Fjord'],sub:['荒れた海','Rough water'],kind:'sea',sky:'storm',base:'grass',alt:'rock',baseT:[.62,.66,.62],rock:'rock',rockT:[.62,.66,.72],w:28,V:14,bank:0,hill:[0,1],trees:['spruceg'],dens:.7,stands:1,terr:'fjord',sea:0,wave:1.25,laps:2,shallow:'#4b6a6c',deep:'#14272f',
+ c:[[0,900,240],[-420,1350,220],[-1000,1200,190],[-900,650,150],[-1350,300,200],[-1250,-420,230],[-700,-380,150],[-560,-880,190],[0,-800,190]]},
+{id:'knife',name:['キャニオンナイフ','Canyon Knife'],sub:['谷を飛ぶ','Through the canyon'],kind:'air',sky:'desert',base:'sand',alt:'dirt',rock:'rock',rockT:[1.3,.70,.47],baseT:[1.05,.82,.62],w:46,V:20,bank:0,hill:[0,1],trees:['cactus'],dens:.12,stands:2,terr:'canyon',clear:42,laps:2,
+ c:[[0,1300,420,60],[700,2100,480,95],[1700,1900,420,150],[1900,1000,380,90],[2900,500,430,60],[2800,-700,460,130],[1800,-900,360,70],[1300,-1800,430,110],[200,-1700,420,60],[0,-900,900,50]]},
+{id:'isles',name:['天空諸島','Sky Isles'],sub:['夕日の海の上','Sunset over the sea'],kind:'air',sky:'dusk',base:'grass',alt:'grass',rock:'rock',rockT:[.95,.85,.78],w:48,V:20,bank:0,hill:[0,1],trees:['broad','pine'],dens:.35,stands:1,terr:'stacks',clear:55,sea:0,wave:.5,laps:2,shallow:'#3a7f8f',deep:'#122f4a',
+ c:[[0,1200,420,80],[-600,2000,460,140],[-1700,2100,440,220],[-2300,1200,420,120],[-1700,300,380,70],[-2400,-600,420,150],[-1800,-1600,440,90],[-700,-1300,400,60],[0,-1500,420,90],[200,-700,800,80]]},
+];

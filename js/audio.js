@@ -1,0 +1,15 @@
+// engines are loops whose playback speed follows the revs ; everything is our own synthesis
+let C,M,Mu,J,raw={},B={},buf;export const A={on:false,vol:.8,mus:.55};const L={};
+const get=async u=>(await fetch('assets/'+u)).arrayBuffer();
+export async function preload(){J=await(await fetch('assets/snd.json')).json();const n=Object.keys(J.loops),f=k=>J.loops[k][1]>9||['skid','wind','gravel','water','crowd'].includes(k)?k:'e_'+k;await Promise.all(n.map(async k=>raw[k]=await get(f(k)+'.mp3')));raw._=await get('sfx.mp3')}
+let ask=0,busy=0;export async function start(){ask=1;if(C){if(C.state!='running')C.resume?.();if(J&&raw._&&!busy&&!A.on)go();return}const X=window.AudioContext||window.webkitAudioContext;if(!X)return;C=new X();const c=C.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;c.connect(C.destination);M=C.createGain();M.gain.value=A.vol;M.connect(c);Mu=C.createGain();Mu.gain.value=A.mus;Mu.connect(c);go()}
+export async function go(){if(!C||!J||!raw._||busy||A.on)return;busy=1;const d=b=>new Promise((r,j)=>C.decodeAudioData(b,r,j));buf=await d(raw._);for(const k of Object.keys(raw))if(k!='_')B[k]=await d(raw[k]);raw={};A.on=true;M.gain.value=A.vol;Mu.gain.value=A.mus;if(want){const k=want;music(k)}}
+export const vol=v=>{A.vol=v;M?.gain.setTargetAtTime(v,C.currentTime,.05)},mvol=v=>{A.mus=v;Mu?.gain.setTargetAtTime(v,C.currentTime,.05)};
+export const hush=v=>{M?.gain.setTargetAtTime(v?0:A.vol,C.currentTime,.08);Mu?.gain.setTargetAtTime(v?A.mus*.35:A.mus,C.currentTime,.1)};
+export function sfx(k,{v=1,p=1,pan=0}={}){if(!A.on||!J.sfx[k])return;const s=C.createBufferSource(),g=C.createGain();s.buffer=buf;s.playbackRate.value=p;g.gain.value=v;let o=g;if(pan&&C.createStereoPanner){o=C.createStereoPanner();o.pan.value=pan;g.connect(o)}s.connect(g);o.connect(M);const[a,d]=J.sfx[k];s.start(0,a,d+.02)}
+class Loop{constructor(k,out){const[a,d]=J.loops[k];this.s=C.createBufferSource();this.s.buffer=B[k];this.s.loop=true;this.s.loopStart=a;this.s.loopEnd=a+d;this.g=C.createGain();this.g.gain.value=0;this.f=C.createBiquadFilter();this.f.type='lowpass';this.f.frequency.value=16000;this.p=C.createStereoPanner?C.createStereoPanner():null;this.s.connect(this.f);this.f.connect(this.g);if(this.p){this.g.connect(this.p);this.p.connect(out)}else this.g.connect(out);this.s.start(0,a+Math.random()*d)}
+  set(v,p=1,pan=0,cut=16000){const t=C.currentTime;this.g.gain.setTargetAtTime(v,t,.05);this.s.playbackRate.setTargetAtTime(p,t,.03);this.p?.pan.setTargetAtTime(pan,t,.05);this.f.frequency.setTargetAtTime(cut,t,.05)}
+  stop(){this.g.gain.setTargetAtTime(0,C.currentTime,.08);const s=this.s;setTimeout(()=>{try{s.stop()}catch{}},500)}}
+export function loop(id,k,v,p=1,pan=0,cut=16000){if(!A.on)return;let l=L[id];if(l&&l.k!=k){l.stop();l=null}if(!l){if(v<=.001)return;l=L[id]=new Loop(k,M);l.k=k}l.set(v,p,pan,cut)}
+export function quiet(){for(const k in L){L[k].stop();delete L[k]}}
+let want=null,cur=null;export function music(k){want=k;if(!A.on||cur?.k==k)return;cur?.stop();cur=null;if(k){cur=new Loop(k,Mu);cur.k=k;cur.set(1)}}
